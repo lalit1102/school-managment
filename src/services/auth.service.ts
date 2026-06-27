@@ -15,7 +15,7 @@ export const authApi = createApi({
       transformResponse: (response: ApiResponse<{ user: User }>) => response.data?.user as User,
     }),
     me: builder.query<User | null, void>({
-      query: () => ({ url: "/me", method: "GET" }),
+      query: () => ({ url: "/", method: "GET" }),
       transformResponse: (response: MeResponse) => response.data?.user ?? null,
       keepUnusedDataFor: 60,
     }),
